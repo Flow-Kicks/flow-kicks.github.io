@@ -1,6 +1,6 @@
 /* Service worker del Flow Kicks Manager: abre rápido y funciona aunque la señal sea mala.
    Los datos (Supabase) nunca se guardan acá: siempre se piden en vivo. */
-const CACHE = "fk-manager-v20";
+const CACHE = "fk-manager-v21";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./assets/manager.js", "./assets/manager.css"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
