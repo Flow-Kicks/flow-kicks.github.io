@@ -2,7 +2,7 @@
    Los datos (Supabase) nunca se guardan acá: siempre se piden en vivo.
    La página se pide siempre primero a internet (así cada versión nueva se ve al abrir la app);
    los archivos llevan la versión en el nombre (?v=…), por eso nunca se mezcla una versión vieja con una nueva. */
-const V = "20261218150920";
+const V = "20261219004847";
 const CACHE = "fk-manager-" + V;
 const SHELL = ["./", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./assets/manager.js?v=" + V, "./assets/manager.css?v=" + V];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
